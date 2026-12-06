@@ -2596,3 +2596,1105 @@ button {
     animation: none;
   }
 }
+
+/* =========================================================
+   Christmas Section ("Vánoční speciál")
+   ========================================================= */
+
+.sg-app-christmas {
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding-bottom: 120px;
+}
+
+.sg-app-christmas::before {
+  filter: none;
+  background:
+    radial-gradient(circle at 14% 16%, rgba(16, 85, 52, 0.42) 0%, transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(136, 24, 34, 0.36) 0%, transparent 44%),
+    radial-gradient(circle at 50% 88%, rgba(217, 149, 36, 0.16) 0%, transparent 52%),
+    linear-gradient(180deg, #07110e 0%, #090e12 52%, #0c0a0d 100%);
+}
+
+.sg-app-christmas .sg-splash-atmosphere {
+  opacity: 0.22;
+}
+
+.sg-app-christmas .sg-header,
+.sg-app-christmas .sg-footer {
+  position: relative;
+  z-index: 4;
+}
+
+.sg-winter-horizon {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: min(26vh, 210px);
+  pointer-events: none;
+}
+
+.sg-winter-horizon-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Navigation tab */
+.sg-tab-christmas {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sg-christmas-icon {
+  color: #fde047;
+  flex-shrink: 0;
+}
+
+.sg-tab-christmas.is-active {
+  border-color: rgba(250, 204, 21, 0.45);
+  background: linear-gradient(135deg, rgba(20, 83, 45, 0.72), rgba(127, 29, 29, 0.68));
+  color: #fefce8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(254, 240, 138, 0.2);
+}
+
+/* Main Christmas panel — generous padding & clear spacing */
+.sg-christmas-panel {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 32px 32px;
+  border-color: rgba(250, 204, 21, 0.22);
+  background:
+    linear-gradient(165deg, rgba(14, 29, 22, 0.9) 0%, rgba(14, 16, 19, 0.94) 55%, rgba(30, 14, 17, 0.9) 100%);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(254, 240, 138, 0.16);
+}
+
+/* Festive string lights along the upper rim */
+.sg-christmas-lights {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  left: 20px;
+  height: 28px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sg-christmas-wire {
+  display: block;
+  width: 100%;
+  height: 22px;
+}
+
+.sg-christmas-bulbs {
+  position: absolute;
+  top: 6px;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sg-christmas-bulb {
+  width: 8px;
+  height: 11px;
+  border-radius: 50% 50% 55% 55%;
+  opacity: 0.9;
+  animation: sg-bulb-twinkle 3.2s ease-in-out infinite;
+}
+
+.sg-christmas-bulb:nth-child(even) {
+  transform: translateY(4px);
+}
+
+.sg-christmas-bulb.is-gold {
+  background: #fde047;
+  box-shadow: 0 0 10px 2px rgba(253, 224, 71, 0.55);
+}
+
+.sg-christmas-bulb.is-crimson {
+  background: #f87171;
+  box-shadow: 0 0 10px 2px rgba(248, 113, 113, 0.55);
+}
+
+.sg-christmas-bulb.is-emerald {
+  background: #4ade80;
+  box-shadow: 0 0 10px 2px rgba(74, 222, 128, 0.5);
+}
+
+.sg-christmas-bulb.is-warm {
+  background: #fed7aa;
+  box-shadow: 0 0 10px 2px rgba(254, 215, 170, 0.52);
+}
+
+@keyframes sg-bulb-twinkle {
+  0%, 100% {
+    opacity: 0.92;
+    filter: brightness(1.08);
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(0.82);
+  }
+}
+
+/* Header */
+.sg-christmas-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sg-christmas-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sg-christmas-emblem {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  background: linear-gradient(145deg, rgba(22, 101, 52, 0.55), rgba(15, 34, 24, 0.85));
+  color: #fde047;
+  flex-shrink: 0;
+}
+
+.sg-christmas-header h2 {
+  margin: 4px 0 0;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #fefce8;
+}
+
+.sg-christmas-eyebrow {
+  margin: 0;
+  color: #fde047 !important;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+}
+
+.sg-christmas-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sg-christmas-pill {
+  min-width: 88px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  background: rgba(11, 20, 16, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-christmas-pill strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.05rem;
+  color: #fafafa;
+}
+
+.sg-christmas-pill.is-timer {
+  border-color: rgba(250, 204, 21, 0.38);
+  background: rgba(48, 34, 10, 0.55);
+}
+
+.sg-christmas-pill.is-timer.is-urgent {
+  border-color: rgba(248, 113, 113, 0.6);
+  background: rgba(96, 16, 22, 0.72);
+}
+
+/* 9-round festive stepper progress bar */
+.sg-christmas-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 15, 13, 0.56);
+}
+
+.sg-christmas-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-christmas-progress-head strong {
+  color: #fef08a;
+  font-weight: 600;
+}
+
+.sg-christmas-stepper {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sg-christmas-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.sg-christmas-step-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+
+.sg-christmas-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #71717a;
+  background: rgba(255, 255, 255, 0.04);
+  font-variant-numeric: tabular-nums;
+  transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.sg-christmas-step.is-current .sg-christmas-step-bar {
+  background: linear-gradient(90deg, #f59e0b, #fef08a);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+
+.sg-christmas-step.is-current .sg-christmas-step-num {
+  background: rgba(250, 204, 21, 0.2);
+  color: #fef08a;
+  box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.45);
+}
+
+.sg-christmas-step.is-correct .sg-christmas-step-bar {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.sg-christmas-step.is-correct .sg-christmas-step-num {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.sg-christmas-step.is-wrong .sg-christmas-step-bar {
+  background: linear-gradient(90deg, #b91c1c, #f87171);
+}
+
+.sg-christmas-step.is-wrong .sg-christmas-step-num {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+}
+
+/* Intro screen */
+.sg-christmas-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 12px 8px 6px;
+}
+
+.sg-christmas-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sg-christmas-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e4e4e7;
+  font-size: 0.84rem;
+}
+
+.sg-christmas-meta-chip svg {
+  color: #fde047;
+  flex-shrink: 0;
+}
+
+.sg-christmas-lead {
+  max-width: 54ch;
+  margin: 0;
+  color: #d4d4d8;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.sg-christmas-best {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  background: rgba(250, 204, 21, 0.09);
+  color: #fef08a;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-christmas-best small {
+  color: #d4d4d8;
+}
+
+/* Crafted festive button system */
+.sg-christmas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 140ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, opacity 160ms ease;
+}
+
+.sg-christmas-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.sg-christmas-btn:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+.sg-christmas-btn-lg {
+  min-height: 50px;
+  padding: 13px 26px;
+  font-size: 0.96rem;
+}
+
+.sg-christmas-btn-sm {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.sg-christmas-btn-primary {
+  border-color: rgba(254, 240, 138, 0.42);
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  color: #fffbeb;
+  box-shadow:
+    0 10px 26px rgba(127, 29, 29, 0.42),
+    inset 0 1px 0 rgba(254, 240, 138, 0.42);
+}
+
+.sg-christmas-btn-primary:hover:not(:disabled) {
+  border-color: rgba(254, 240, 138, 0.65);
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  box-shadow:
+    0 14px 30px rgba(153, 27, 27, 0.5),
+    inset 0 1px 0 rgba(254, 249, 195, 0.52);
+  transform: translateY(-1px);
+}
+
+.sg-christmas-btn-primary:disabled {
+  cursor: not-allowed;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 244, 245, 0.42);
+  box-shadow: none;
+}
+
+.sg-christmas-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f4f5;
+}
+
+.sg-christmas-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(250, 204, 21, 0.34);
+  background: rgba(255, 255, 255, 0.11);
+  transform: translateY(-1px);
+}
+
+.sg-christmas-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(12, 18, 16, 0.58);
+  color: #d4d4d8;
+}
+
+.sg-christmas-btn-ghost:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fafafa;
+}
+
+.sg-christmas-btn-push {
+  margin-left: auto;
+}
+
+/* Playing stage */
+.sg-christmas-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Sleek audio player card */
+.sg-christmas-player-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(145deg, rgba(10, 22, 17, 0.85), rgba(14, 15, 18, 0.88));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.sg-christmas-player-card.is-playing {
+  border-color: rgba(74, 222, 128, 0.28);
+}
+
+.sg-christmas-player-card.is-ended {
+  border-color: rgba(250, 204, 21, 0.34);
+}
+
+.sg-christmas-play-orb {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(254, 240, 138, 0.42);
+  background: linear-gradient(145deg, #166534, #14532d);
+  color: #fefce8;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+  transition: transform 150ms ease, filter 150ms ease, border-color 180ms ease;
+}
+
+.sg-christmas-play-orb:hover {
+  filter: brightness(1.14);
+  transform: scale(1.04);
+}
+
+.sg-christmas-play-orb:active {
+  transform: scale(0.97);
+}
+
+.sg-christmas-player-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sg-christmas-player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sg-christmas-player-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sg-christmas-equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sg-christmas-equalizer span {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fde047, #4ade80);
+  transition: height 150ms ease;
+}
+
+.sg-christmas-equalizer.is-playing span {
+  animation: sg-eq-bounce 0.8s ease-in-out infinite;
+}
+
+.sg-christmas-equalizer.is-playing span:nth-child(2) { animation-delay: 0.12s; }
+.sg-christmas-equalizer.is-playing span:nth-child(3) { animation-delay: 0.26s; }
+.sg-christmas-equalizer.is-playing span:nth-child(4) { animation-delay: 0.18s; }
+.sg-christmas-equalizer.is-playing span:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes sg-eq-bounce {
+  0%, 100% { height: 5px; }
+  50% { height: 18px; }
+}
+
+.sg-christmas-playing-label {
+  color: #f4f4f5;
+  font-size: 0.88rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sg-christmas-clip-time {
+  color: #fde047;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Silky-smooth audio clip progress bar */
+.sg-christmas-audio-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.sg-christmas-audio-fill {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e 0%, #eab308 70%, #fef08a 100%);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+}
+
+.sg-christmas-audio-fill.is-ended {
+  background: linear-gradient(90deg, #eab308 0%, #fde047 100%);
+}
+
+.sg-christmas-audio-thumb {
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #fefce8;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.28), 0 2px 6px rgba(0, 0, 0, 0.5);
+  transform: translate(50%, -50%);
+}
+
+/* Guess input & autocomplete */
+.sg-christmas-guess {
+  margin: 0;
+}
+
+.sg-christmas-guess label {
+  display: block;
+  margin-bottom: 10px;
+  color: #e4e4e7;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.sg-christmas-input-wrap {
+  position: relative;
+}
+
+.sg-christmas-input-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  color: #a1a1aa;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sg-christmas-input {
+  width: 100%;
+  border-radius: 14px;
+  padding: 14px 42px 14px 44px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(9, 14, 13, 0.78);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.sg-christmas-input:focus {
+  border-color: rgba(250, 204, 21, 0.58);
+  background: rgba(11, 18, 16, 0.92);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.14);
+}
+
+.sg-christmas-clear-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+  transform: translateY(-50%);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.sg-christmas-clear-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.sg-christmas-suggestions {
+  z-index: 30;
+  margin-top: 8px;
+  max-height: min(280px, 38vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 204, 21, 0.45) rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.24);
+  background: rgba(12, 19, 16, 0.98);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
+}
+
+.sg-christmas-suggestions::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sg-christmas-suggestions::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sg-christmas-suggestions::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.36);
+}
+
+.sg-christmas-suggestions::-webkit-scrollbar-thumb:hover {
+  background: rgba(250, 204, 21, 0.58);
+}
+
+.sg-christmas-suggestions .sg-suggestion {
+  padding: 11px 12px;
+  border-radius: 10px;
+}
+
+.sg-christmas-suggestions .sg-suggestion:hover {
+  background: rgba(250, 204, 21, 0.1);
+}
+
+.sg-christmas-suggestion-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.sg-christmas-suggestion-title svg {
+  color: #fde047;
+  flex-shrink: 0;
+}
+
+.sg-christmas-suggestion-tag {
+  font-size: 0.74rem;
+  color: #a1a1aa;
+  flex-shrink: 0;
+}
+
+.sg-christmas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+/* Answered feedback */
+.sg-christmas-answered {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sg-christmas-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sg-christmas-feedback.is-success {
+  border-color: rgba(74, 222, 128, 0.38);
+  background: rgba(20, 83, 45, 0.34);
+  color: #dcfce7;
+}
+
+.sg-christmas-feedback.is-error {
+  border-color: rgba(248, 113, 113, 0.38);
+  background: rgba(127, 29, 29, 0.34);
+  color: #fee2e2;
+}
+
+.sg-christmas-feedback-icon {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.sg-christmas-feedback.is-success .sg-christmas-feedback-icon {
+  color: #4ade80;
+}
+
+.sg-christmas-feedback.is-error .sg-christmas-feedback-icon {
+  color: #f87171;
+}
+
+.sg-christmas-feedback-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sg-christmas-feedback-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sg-christmas-artist-note {
+  margin: 0;
+  font-size: 0.86rem;
+  opacity: 0.82;
+}
+
+/* Finished screen */
+.sg-christmas-finished {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sg-christmas-result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(250, 204, 21, 0.24);
+  background: rgba(12, 20, 16, 0.68);
+}
+
+.sg-christmas-result-badge {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid rgba(250, 204, 21, 0.36);
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde047;
+  margin-bottom: 4px;
+}
+
+.sg-christmas-result-card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #fefce8;
+}
+
+.sg-christmas-rank-subtitle {
+  max-width: 48ch;
+  margin: 0;
+  color: #d4d4d8;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.sg-christmas-summary-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-christmas-stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(8, 14, 12, 0.72);
+}
+
+.sg-christmas-stat-tile .sg-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+}
+
+.sg-christmas-stat-tile strong {
+  font-size: 1.2rem;
+  color: #fafafa;
+  line-height: 1.2;
+}
+
+.sg-christmas-stat-tile small {
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sg-christmas-record-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  background: rgba(250, 204, 21, 0.12);
+  color: #fef08a;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sg-christmas-history-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sg-christmas-history-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sg-christmas-history-heading h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fefce8;
+}
+
+.sg-christmas-history-heading span {
+  font-size: 0.78rem;
+  color: #a1a1aa;
+}
+
+.sg-christmas-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sg-christmas-history li {
+  display: grid;
+  grid-template-columns: 28px 20px minmax(0, 1fr) auto 34px;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 18, 16, 0.72);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-christmas-history li.is-correct {
+  border-color: rgba(74, 222, 128, 0.28);
+}
+
+.sg-christmas-history li.is-wrong {
+  border-color: rgba(248, 113, 113, 0.24);
+}
+
+.sg-christmas-history-index {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.sg-christmas-history-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sg-christmas-history li.is-correct .sg-christmas-history-status {
+  color: #4ade80;
+}
+
+.sg-christmas-history li.is-wrong .sg-christmas-history-status {
+  color: #f87171;
+}
+
+.sg-christmas-history-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sg-christmas-history-title {
+  color: #f4f4f5;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sg-christmas-history-miss {
+  color: #fca5a5;
+  font-size: 0.76rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sg-christmas-history-time {
+  color: #a1a1aa;
+  font-size: 0.82rem;
+}
+
+.sg-christmas-history-play {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.sg-christmas-history-play:hover,
+.sg-christmas-history-play.is-playing {
+  border-color: rgba(250, 204, 21, 0.5);
+  background: rgba(250, 204, 21, 0.16);
+  color: #fef08a;
+}
+
+@media (max-width: 640px) {
+  .sg-christmas-panel {
+    padding: 34px 18px 22px;
+    gap: 18px;
+  }
+
+  .sg-christmas-header {
+    padding-bottom: 16px;
+  }
+
+  .sg-christmas-pills {
+    width: 100%;
+  }
+
+  .sg-christmas-pill {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sg-christmas-player-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .sg-christmas-player-card > .sg-christmas-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .sg-christmas-stepper {
+    gap: 5px;
+  }
+
+  .sg-christmas-step-num {
+    width: 18px;
+    height: 18px;
+    font-size: 0.62rem;
+  }
+
+  .sg-christmas-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sg-christmas-history li {
+    grid-template-columns: 22px 18px minmax(0, 1fr) auto 32px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .sg-christmas-actions > button {
+    flex: 1 1 auto;
+  }
+
+  .sg-christmas-btn-push {
+    margin-left: 0;
+  }
+}

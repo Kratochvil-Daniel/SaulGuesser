@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Snowflake } from 'lucide-react';
 import { supabase, supabaseConfigError, supabaseConfigured } from './lib/supabase.js';
+import { ChristmasBackdrop } from './components/ChristmasBackdrop.jsx';
+import { ChristmasSection } from './components/ChristmasSection.jsx';
 
 const songs = [
   { id: 1, title: 'Bliss', album: 'Niekde v oblakoch', previewUrl: '/songs/Album/Niekde-v-oblakoch/Bliss.mp3' },
@@ -576,7 +579,7 @@ function App() {
   const isRoundActive = ['countdown', 'playing'].includes(roundStatus);
   const shouldShowUtilityChrome = currentView === 'game' && !isRoundActive && !isFinished && score.total === 0;
   const shouldShowTutorial = shouldShowUtilityChrome;
-  const shouldShowNav = shouldShowUtilityChrome || currentView === 'album-quiz' || currentView === 'music-quiz' || currentView === 'leaderboard';
+  const shouldShowNav = shouldShowUtilityChrome || currentView === 'album-quiz' || currentView === 'music-quiz' || currentView === 'christmas' || currentView === 'leaderboard';
   const showHeroStartButton = roundStatus === 'ready' && score.total === 0;
   const hasStartedGame = score.total > 0 || isRoundActive;
   const shouldShowRoundPanel = hasStartedGame;
@@ -942,6 +945,11 @@ function App() {
         clearTimeout(mysteryAnswerTimeoutRef.current);
         mysteryAnswerTimeoutRef.current = null;
       }
+    }
+
+    if (currentView === 'christmas' && nextView !== 'christmas' && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
     }
 
     pendingViewRef.current = nextView;
@@ -1559,12 +1567,13 @@ function App() {
   }
 
   return (
-    <div className="sg-app sg-main">
+    <div className={`sg-app sg-main ${currentView === 'christmas' ? 'sg-app-christmas' : ''}`}>
       <div className="sg-splash-atmosphere" aria-hidden="true">
         <span className="sg-splash-image sg-splash-image-one" />
         <span className="sg-splash-image sg-splash-image-two" />
         <span className="sg-splash-image sg-splash-image-three" />
       </div>
+      {currentView === 'christmas' && <ChristmasBackdrop />}
       <audio ref={audioRef} preload="auto" />
       {viewTransitionPhase !== 'idle' && (
         <div
@@ -1580,7 +1589,7 @@ function App() {
         </div>
       )}
 
-      <div className={`sg-header ${isRoundActive || score.total > 0 || currentView === 'album-quiz' || currentView === 'music-quiz' ? 'sg-header-compact' : ''}`}>
+      <div className={`sg-header ${isRoundActive || score.total > 0 || currentView === 'album-quiz' || currentView === 'music-quiz' || currentView === 'christmas' ? 'sg-header-compact' : ''}`}>
         {shouldShowUtilityChrome && (
           <div className="sg-kicker">
             Jsi pravý fanoušek Saula? Ověř si to přes:
@@ -1609,6 +1618,14 @@ function App() {
               className={`sg-tab ${currentView === 'music-quiz' ? 'is-active' : ''}`}
             >
               Daily Saul
+            </button>
+            <button
+              type="button"
+              onClick={() => transitionToView('christmas')}
+              className={`sg-tab sg-tab-christmas ${currentView === 'christmas' ? 'is-active' : ''}`}
+            >
+              <Snowflake className="sg-christmas-icon" size={14} strokeWidth={2} aria-hidden="true" />
+              Vánoční speciál
             </button>
             <button
               type="button"
@@ -2060,6 +2077,8 @@ function App() {
             )}
           </div>
         </div>
+      ) : currentView === 'christmas' ? (
+        <ChristmasSection audioRef={audioRef} getAssetUrl={getAssetUrl} />
       ) : (
         <div className={`sg-panel sg-game ${showHeroStartButton ? 'sg-game-intro' : ''}`}>
           {!isFinished ? (
